@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Fluid Lab CFD</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+
+<body>
+  <main class="app">
+    <section class="controls">
+      <h1>Fluid Lab CFD</h1>
+      <p>
+        Interactive 2D fluid simulation using CPU Fortran, MPI, and CUDA GPU.
+      </p>
+
+      <label for="mode">Execution Mode</label>
+      <select id="mode">
+        <option value="cpu">CPU Fortran</option>
+        <option value="mpi">Fortran Parallel MPI</option>
+        <option value="gpu">CUDA GPU</option>
+      </select>
+
+      <label for="mpi">MPI Processes</label>
+      <div class="control-row">
+        <input id="mpi" type="range" min="1" max="32" value="12" />
+        <input id="mpiInput" type="number" min="1" max="24" value="12" />
+      </div>
+
+      <label for="grid">Grid Size</label>
+      <div class="control-row">
+        <input id="grid" type="range" min="100" max="1800" value="480" step="20" />
+        <input id="gridInput" type="number" min="100" max="3000" value="480" step="20" />
+      </div>
+
+      <label for="iterations">Iterations</label>
+      <div class="control-row">
+        <input id="iterations" type="range" min="100" max="20000" value="1200" step="100" />
+        <input id="iterationsInput" type="number" min="100" max="20000" value="1200" step="100" />
+      </div>
+
+      <div class="buttons">
+        <button id="runBtn">Run Simulation Preview</button>
+        <button id="stopBtn">Stop</button>
+        <button id="benchmarkBtn">Run Benchmark</button>
+      </div>
+
+      <p class="hint">
+        Preview mode renders images every frame. Benchmark mode is better for
+        comparing CPU, MPI, and GPU performance.
+      </p>
+    </section>
+
+    <section class="viewer">
+      <div class="viewer-header">
+        <div>
+          <h2>Aerospace CFD Preview</h2>
+          <p>Moving body, vorticity wake, and streamlines.</p>
+        </div>
+        <span class="badge">Student HPC Demo</span>
+      </div>
+
+      <div class="image-frame">
+        <img id="outputImage" alt="Fluid simulation output" />
+        <div class="placeholder">Waiting for simulation...</div>
+      </div>
+
+      <pre id="result">Waiting...</pre>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

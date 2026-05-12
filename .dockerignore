@@ -1,0 +1,8 @@
+.git
+.gitignore
+__pycache__
+*.pyc
+output.dat
+.vscode
+.idea
+.DS_Store
